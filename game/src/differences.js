@@ -48,8 +48,8 @@ function setOneDifferences(right) {
   const orangeBox = box(26, 394, 172, 66);
   const catLeft = box(58, 330, 98, 66);
   const catRight = box(282, 402, 98, 66);
-  const lifebuoyBox = box(200, 366, 54, 54);
-  const gullBox = box(512, 48, 56, 52);
+  const truckBox = box(438, 386, 164, 84);
+  const gullsBox = box(336, 24, 254, 82);
 
   find(right, 'ferry').visible = false;
   find(right, 'lighthouse').stripe = '#2563eb';
@@ -59,8 +59,8 @@ function setOneDifferences(right) {
   const cat = find(right, 'cat');
   cat.x = 282;
   cat.y = 402;
-  find(right, 'lifebuoy').visible = false;
-  find(right, 'gulls').count = 4;
+  find(right, 'truck').visible = false;
+  find(right, 'gulls').count = 2;
 
   return [
     diff('s1-ferry', 'ferry', 'The giant ferry has sailed away — the whole ship is gone!', [ferryBox], [ferryBox]),
@@ -68,8 +68,8 @@ function setOneDifferences(right) {
     diff('s1-crane', 'crane', 'The harbour crane moved all the way across the dock.', [craneLeft], [craneRight]),
     diff('s1-orange', 'orangeContainer', 'The giant orange container vanished.', [orangeBox], [orangeBox]),
     diff('s1-cat', 'cat', 'The harbour cat jumped down from the container to the dock.', [catLeft], [catRight]),
-    diff('s1-lifebuoy', 'lifebuoy', 'The lifebuoy on the dock post is missing.', [lifebuoyBox], [lifebuoyBox]),
-    diff('s1-gulls', 'gulls', 'One gull flew away — five became four.', [gullBox], [gullBox]),
+    diff('s1-truck', 'truck', 'The box truck drove off.', [truckBox], [truckBox]),
+    diff('s1-gulls', 'gulls', 'Three gulls flew away — five became two.', [gullsBox], [gullsBox]),
   ];
 }
 
@@ -79,8 +79,8 @@ function setTwoDifferences(right) {
   const boatLeft = box(52, 266, 154, 68);
   const boatRight = box(404, 266, 154, 68);
   const clockBox = box(518, 62, 78, 130);
-  const flagBox = box(262, 192, 36, 30);
-  const crateBox = box(508, 420, 36, 34);
+  const smallFerryBox = box(248, 208, 134, 58);
+  const forkliftBox = box(428, 394, 112, 72);
   const catBox = box(260, 288, 72, 50);
   const catBigBox = box(240, 260, 114, 78);
 
@@ -89,8 +89,8 @@ function setTwoDifferences(right) {
   const boat = find(right, 'fishingBoat');
   boat.x = 404;
   find(right, 'clockTower').hour = 12;
-  find(right, 'smallFerry').flag = false;
-  find(right, 'forklift').crate = false;
+  find(right, 'smallFerry').visible = false;
+  find(right, 'forklift').visible = false;
   const cat = find(right, 'cat');
   cat.scale = 1.6;
   cat.x = 240;
@@ -105,8 +105,8 @@ function setTwoDifferences(right) {
     diff('s2-green', 'greenContainer', 'The green container was repainted magenta.', [greenBox], [greenBox]),
     diff('s2-boat', 'fishingBoat', 'The fishing boat crossed to the other side of the harbour.', [boatLeft], [boatRight]),
     diff('s2-clock', 'clockTower', 'The harbour clock jumped from six to twelve.', [clockBox], [clockBox]),
-    diff('s2-flag', 'smallFerry', 'The little ferry lost its mast flag.', [flagBox], [flagBox]),
-    diff('s2-crate', 'forklift', 'The crate on the forklift forks is missing.', [crateBox], [crateBox]),
+    diff('s2-smallferry', 'smallFerry', 'The little ferry on the horizon disappeared.', [smallFerryBox], [smallFerryBox]),
+    diff('s2-forklift', 'forklift', 'The forklift drove away with its crate.', [forkliftBox], [forkliftBox]),
     diff('s2-cat', 'cat', 'The harbour cat grew much, much bigger.', [catBox], [catBigBox]),
   ];
 }
@@ -116,8 +116,7 @@ function setThreeDifferences(right) {
   const ferryRight = box(52, 196, 312, 142);
   const beamBox = box(450, 70, 110, 72);
   const purpleBox = box(420, 398, 160, 62);
-  const windowsLeft = box(465, 236, 95, 26);
-  const windowsRight = box(225, 236, 95, 26);
+  const craneBox = box(238, 60, 130, 168);
   const catLeft = box(62, 268, 94, 64);
   const catRight = box(300, 404, 94, 64);
   const signBox = box(36, 92, 196, 54);
@@ -127,9 +126,9 @@ function setThreeDifferences(right) {
   ferry.x = 52;
   ferry.wake = true;
   ferry.moored = false;
-  ferry.litWindows = 5;
   find(right, 'beam').visible = false;
   find(right, 'purpleContainer').color = '#facc15';
+  find(right, 'crane').visible = false;
   const cat = find(right, 'cat');
   cat.x = 300;
   cat.y = 404;
@@ -142,7 +141,7 @@ function setThreeDifferences(right) {
     diff('s3-ferry', 'ferry', 'The night ferry cast off and sailed far to the left, wake trailing behind it.', [ferryLeft], [ferryRight]),
     diff('s3-beam', 'beam', 'The lighthouse beam went dark.', [beamBox], [beamBox]),
     diff('s3-purple', 'purpleContainer', 'The purple container turned bright yellow.', [purpleBox], [purpleBox]),
-    diff('s3-windows', 'ferry', 'Four of the ferry cabin windows went dark.', [windowsLeft], [windowsRight]),
+    diff('s3-crane', 'crane', 'The floodlit crane vanished from the terminal.', [craneBox], [craneBox]),
     diff('s3-cat', 'cat', 'The night cat climbed down from the fuel tanks to the dock.', [catLeft], [catRight]),
     diff('s3-sign', 'sign', 'The terminal sign now reads DERMAGA, not PELABUHAN.', [signBox], [signBox]),
     diff('s3-floodlight', 'floodlights', 'The right floodlight tower went dark.', [floodBox], [floodBox]),

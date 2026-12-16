@@ -86,13 +86,12 @@ function buildDecor(setIndex, random) {
 function setOneObjects() {
   return [
     obj('lighthouse', 'lighthouse', 26, 102, 74, 204, { stripe: '#e63946', z: 4 }),
-    obj('crane', 'crane', 108, 82, 152, 240, { color: '#f59e0b', z: 3 }),
-    obj('ferry', 'ferry', 168, 202, 362, 148, { hull: '#2563eb', body: '#f4f6f8', funnel: '#e63946', name: 'KMP FAJAR', lights: false, wake: false, z: 6 }),
+    obj('crane', 'crane', 108, 82, 152, 240, { color: '#dc2626', z: 3 }),
+    obj('ferry', 'ferry', 168, 202, 362, 148, { hull: '#e63946', body: '#fff3b0', funnel: '#ffd60a', name: 'KMP FAJAR', lights: false, wake: false, z: 6 }),
     obj('stack', 'containerStack', 498, 318, 112, 92, { colors: ['#22c55e', '#e84393', '#38bdf8'], z: 5 }),
     obj('orangeContainer', 'container', 26, 394, 172, 66, { color: '#f97316', code: 'FAJAR-07', z: 7 }),
     obj('truck', 'truck', 438, 386, 164, 84, { color: '#38bdf8', z: 7 }),
     obj('cat', 'cat', 58, 330, 98, 66, { scale: 1.4, color: '#ffb703', z: 8 }),
-    obj('lifebuoy', 'lifebuoy', 200, 366, 54, 54, { z: 8 }),
     obj('gulls', 'gulls', 150, 24, 440, 86, { count: 5, z: 9 }),
     obj('bollards', 'bollards', 210, 428, 200, 30, { z: 7 }),
   ];

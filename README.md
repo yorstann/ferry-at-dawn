@@ -4,33 +4,34 @@
 [![Rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/yorstann/ferry-at-dawn/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 [![Reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/yorstann/ferry-at-dawn/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
-A spot-the-difference game set in an Indonesian harbour at dawn. Two
-canvas pictures of a giant white-and-blue ferry, a striped lighthouse,
-container cranes, a fishing boat, a harbour clock tower and one very
-large harbour cat sit side by side — seven bold differences hide between
-them. Click either picture to ring a find in gold on both panels, chain
-finds to build a streak worth up to ×4, and mind the clock: wrong clicks
-cost 5 seconds, three mistakes end the set, and a hint that rings one
-hidden difference in cyan dashes costs 150 points. Clear Dermaga Fajar,
-Terminal Kontainer Pagi and Dermaga Malam Sorot to win, earning up to
-three stars per set.
+A spot-the-difference game set in an Indonesian harbour at dawn, drawn
+as chunky pixel art: low-resolution sprites scaled up sharp, thick dark
+outlines and saturated colour blocks. Two pixel pictures of a giant
+red-and-yellow ferry, a striped lighthouse, container cranes, a fishing
+boat, a harbour clock tower and one very large harbour cat sit side by
+side — seven bold differences hide between them. Click either picture
+to ring a find in gold on both panels, chain finds to build a streak
+worth up to ×4, and mind the clock: wrong clicks cost 5 seconds, three
+mistakes end the set, and a hint that rings one hidden difference in
+cyan dashes costs 150 points. Clear Dermaga Fajar, Terminal Kontainer
+Pagi and Dermaga Malam Sorot to win, earning up to three stars per set.
 
 Every scene is generated from a seed, and the right picture is built by
-cloning the left and changing exactly seven things — bold harbour
-stories mixed with smaller fair observations: the whole giant ferry
-sails away, the lighthouse stripes flip from red to blue, a crane moves
-across the dock, a container is repainted magenta or yellow, the harbour
-cat relocates or grows, the clock jumps from six to twelve, a lifebuoy
-or a forklift crate goes missing, one gull of five flies off, the little
-ferry loses its mast flag, four night-ferry cabin windows go dark, a
-floodlight tower fails, and the terminal sign is re-lettered from
-PELABUHAN to DERMAGA. Each difference carries exactly one slim marker
-per panel, so the gold markers on screen always match the Found
+cloning the left and changing exactly seven things — every one a big
+object-level harbour story readable at thumbnail size: the whole giant
+ferry sails away, the lighthouse stripes flip from red to blue, a crane
+moves across the dock or vanishes, a container is repainted magenta or
+yellow, the harbour cat relocates or grows, the clock jumps from six to
+twelve, the truck, forklift and little ferry vanish whole, three gulls
+fly off, a floodlight tower fails, and the terminal sign is re-lettered
+from PELABUHAN to DERMAGA. Each difference carries exactly one slim
+marker per panel, so the gold markers on screen always match the Found
 counter. The panels are identical everywhere else, on every seed.
-Set 3 is a floodlit night terminal in its own composition — warehouse,
-fuel tanks, mooring ropes and light reflections — not the dawn dock
-darkened. Everything is drawn in canvas code with synthesised Web Audio
-bleeps: no libraries, no network, no image files.
+The three sets are three moments in one pixel harbour: magenta-orange
+dawn, bright container-terminal day, and a neon night terminal with
+warehouse, fuel tanks, mooring ropes and light reflections. Everything
+is drawn in canvas code with synthesised Web Audio bleeps: no
+libraries, no network, no image files.
 
 ## Scoring
 

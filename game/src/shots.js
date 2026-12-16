@@ -49,7 +49,7 @@ function finishSetOne(game) {
   clickDiff(game, 's1-ferry');
   clickDiff(game, 's1-crane', 'left');
   clickDiff(game, 's1-cat');
-  clickDiff(game, 's1-lifebuoy');
+  clickDiff(game, 's1-truck');
   clickDiff(game, 's1-gulls');
   nextLevel(game);
 }
@@ -63,8 +63,8 @@ function stageTense(game) {
   clickDiff(game, 's2-hanging');
   clickDiff(game, 's2-green', 'left');
   clickDiff(game, 's2-boat');
-  clickDiff(game, 's2-flag');
-  clickDiff(game, 's2-crate');
+  clickDiff(game, 's2-smallferry');
+  clickDiff(game, 's2-forklift');
   if (!useHint(game, 1000)) throw new Error('staging hint failed in Set 2');
   elapse(game, 71); // 1:40 - 5s penalty - 71s = 0:24
 }
@@ -85,7 +85,7 @@ function stageHint(game) {
 function stageComplete(game) {
   clickDiff(game, 's3-beam');
   clickDiff(game, 's3-sign');
-  clickDiff(game, 's3-windows', 'left');
+  clickDiff(game, 's3-crane', 'left');
   clickDiff(game, 's3-cat');
   elapse(game, 36); // five finds across 36 seconds: 1:22 -> 0:46
   clickDiff(game, 's3-ferry');

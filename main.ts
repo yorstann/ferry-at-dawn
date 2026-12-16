@@ -11,17 +11,17 @@
 //    near-identical harbour pictures side by side, slim gold rings on the
 //    differences already found (on both panels), several differences still
 //    unfound, and dominant Found n/7 + "n differences left" + timer HUD.
-// 2. Fun and depth: 3 sets x 7 differences mixing bold harbour stories
-//    (a giant ferry gone whole, a crane moved far, total palette flips, a
-//    harbour cat relocated or grown, a terminal sign re-lettered
-//    PELABUHAN -> DERMAGA) with smaller fair observations (a missing
-//    lifebuoy, one gull of five gone, a lost mast flag, a missing
-//    forklift crate, four cabin windows dark, a failed floodlight
-//    tower), streak scoring, a paid hint, wrong-click penalties and 1-3
-//    stars per set. Sets escalate: dawn dock, morning container
-//    terminal, then a floodlit night terminal in its own composition —
-//    warehouse, fuel tanks, mooring ropes, light reflections, the ferry
-//    moored in the right foreground.
+// 2. Fun and depth: 3 sets x 7 differences, every one a big object-level
+//    harbour story readable at thumbnail size (a giant ferry gone whole,
+//    a crane moved far or vanished, total palette flips, a harbour cat
+//    relocated or grown, the truck, forklift and little ferry vanishing
+//    whole, three gulls gone, a failed floodlight tower, a terminal
+//    sign re-lettered PELABUHAN -> DERMAGA), streak scoring, a paid
+//    hint, wrong-click penalties and 1-3 stars per set. Sets escalate:
+//    magenta-orange dawn, bright container-terminal day, then a neon
+//    night terminal in its own composition — warehouse, fuel tanks,
+//    mooring ropes, light reflections, the ferry moored in the right
+//    foreground.
 // 3. Feel and polish: slim precise find markers (exactly one per find
 //    per panel, so markers always match the Found counter) with a
 //    storytelling message per find, a cyan dashed hint ring that cannot
@@ -29,9 +29,11 @@
 //    click, a timer that turns red under 20 seconds, synthesised Web
 //    Audio bleeps.
 // 4. Look and originality: an Indonesian dawn harbour drawn entirely in
-//    code — giant white-and-blue ferry as hero, striped lighthouse,
-//    container cranes, a giant harbour cat — in three palettes from
-//    orange dawn to magenta floodlit night.
+//    code as chunky pixel art — low-resolution sprites scaled up sharp
+//    with thick dark outlines and saturated colour blocks: a giant
+//    red-and-yellow ferry as hero, striped lighthouse, container
+//    cranes, a giant harbour cat — across magenta-orange dawn, bright
+//    day and neon night, instantly distinct at thumbnail size.
 //
 // Scoring (so every screenshot number recomputes): a find pays
 // 100 x streak, the streak rising per consecutive find (x1, x2, x3, cap
