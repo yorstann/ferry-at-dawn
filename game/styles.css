@@ -11,10 +11,16 @@ body {
   background: #160a2e;
   color: #f4f6f8;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Centre the game vertically so the panels are the main event and no
+     dead band of empty background collects under them. */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
 }
 
 .app {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   padding: 3px 3px 3px;
 }
@@ -62,12 +68,13 @@ body {
 
 .hud-side { display: flex; gap: 6px; flex-wrap: wrap; }
 .pill {
-  background: #241547;
-  border: 2px solid #8b7fd4;
+  background: #1d113d;
+  border: 2px solid #5d4f9e;
   border-radius: 4px;
-  box-shadow: 3px 3px 0 #000000;
-  padding: 3px 8px;
-  font-size: 13.5px;
+  box-shadow: 2px 2px 0 #000000;
+  padding: 2px 7px;
+  font-size: 12px;
+  color: #cfc6f5;
   font-weight: 750;
   font-family: "Courier New", monospace;
   color: #ffffff;
@@ -103,8 +110,8 @@ button.primary { background: #b45309; border-color: #f8fafc; font-size: 15px; pa
   font-family: "Courier New", monospace;
 }
 #set-label { font-weight: 800; color: #ffd60a; }
-#set-dots { color: #ddd6fe; font-weight: 700; }
-.keys { margin-left: auto; color: #a78bfa; font-size: 10px; }
+#set-dots { color: #8f83c4; font-weight: 600; font-size: 11.5px; }
+.keys { margin-left: auto; color: #6d5fa8; font-size: 9.5px; }
 
 .panels {
   position: relative;
