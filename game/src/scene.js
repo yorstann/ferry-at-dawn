@@ -92,6 +92,7 @@ function setOneObjects() {
     obj('orangeContainer', 'container', 26, 394, 172, 66, { color: '#f97316', code: 'FAJAR-07', z: 7 }),
     obj('truck', 'truck', 438, 386, 164, 84, { color: '#38bdf8', z: 7 }),
     obj('cat', 'cat', 58, 330, 98, 66, { scale: 1.4, color: '#ffb703', z: 8 }),
+    obj('lifebuoy', 'lifebuoy', 200, 366, 54, 54, { z: 8 }),
     obj('gulls', 'gulls', 150, 24, 440, 86, { count: 5, z: 9 }),
     obj('bollards', 'bollards', 210, 428, 200, 30, { z: 7 }),
   ];
@@ -102,7 +103,7 @@ function setTwoObjects() {
     obj('craneA', 'crane', 38, 56, 152, 280, { color: '#e63946', z: 3 }),
     obj('craneB', 'crane', 326, 50, 152, 286, { color: '#2563eb', z: 3 }),
     obj('clockTower', 'clockTower', 518, 62, 78, 272, { hour: 6, z: 4 }),
-    obj('smallFerry', 'ferry', 248, 208, 134, 58, { hull: '#0ea5a4', body: '#f4f6f8', funnel: '#f59e0b', name: '', lights: false, wake: true, small: true, z: 5 }),
+    obj('smallFerry', 'ferry', 248, 208, 134, 58, { hull: '#0ea5a4', body: '#f4f6f8', funnel: '#f59e0b', name: '', lights: false, wake: true, small: true, flag: true, z: 5 }),
     obj('hangingContainer', 'container', 74, 188, 116, 56, { color: '#eab308', code: 'LIFT-3', hanging: true, z: 6 }),
     obj('fishingBoat', 'fishingBoat', 52, 266, 154, 68, { hull: '#b45309', z: 6 }),
     obj('wallBlue', 'container', 182, 338, 112, 54, { color: '#2563eb', code: 'BIRU-2', z: 6 }),
@@ -110,21 +111,29 @@ function setTwoObjects() {
     obj('greenContainer', 'container', 182, 394, 112, 54, { color: '#22c55e', code: 'HIJAU-9', z: 7 }),
     obj('wallPurple', 'container', 298, 394, 112, 54, { color: '#9333ea', code: 'UNGU-4', z: 7 }),
     obj('truck', 'truck', 54, 390, 144, 78, { color: '#f4f6f8', z: 8 }),
-    obj('forklift', 'forklift', 428, 394, 112, 72, { color: '#f59e0b', z: 8 }),
+    obj('forklift', 'forklift', 428, 394, 112, 72, { color: '#f59e0b', crate: true, z: 8 }),
     obj('cat', 'cat', 260, 288, 72, 50, { scale: 1.0, color: '#fb7185', z: 9 }),
   ];
 }
 
 function setThreeObjects() {
+  // A genuinely different composition from Set 1, not the dawn dock
+  // darkened: a warehouse with the terminal sign on its roof at the left,
+  // fuel tanks and mooring gear in the foreground, two floodlight towers
+  // with light cones and water reflections, the ferry moored large in the
+  // right foreground, and the lighthouse small in the right background
+  // sweeping its beam left across the sky.
   return [
-    obj('beam', 'beam', 98, 92, 224, 92, { z: 2 }),
-    obj('lighthouse', 'lighthouse', 28, 88, 72, 212, { stripe: '#e63946', z: 4 }),
-    obj('sign', 'sign', 148, 48, 238, 58, { text: 'PELABUHAN', color: '#1e3a8a', z: 9 }),
-    obj('crane', 'crane', 452, 66, 142, 250, { color: '#ffd166', z: 3 }),
-    obj('ferry', 'ferry', 88, 206, 304, 140, { hull: '#7c3aed', body: '#f4f6f8', funnel: '#e84393', name: 'KMP MALAM', lights: true, wake: false, z: 6 }),
-    obj('purpleContainer', 'container', 32, 396, 164, 64, { color: '#9333ea', code: 'MALAM-1', z: 7 }),
-    obj('cat', 'cat', 82, 334, 94, 64, { scale: 1.3, color: '#f4f6f8', z: 8 }),
-    obj('lamps', 'lamps', 210, 336, 400, 112, { count: 6, z: 8 }),
+    obj('beam', 'beam', 326, 78, 234, 96, { flip: true, z: 2 }),
+    obj('warehouse', 'warehouse', 24, 150, 210, 140, { z: 3 }),
+    obj('crane', 'crane', 238, 60, 130, 220, { color: '#ffd166', z: 3 }),
+    obj('lighthouse', 'lighthouse', 548, 96, 58, 180, { stripe: '#e63946', z: 4 }),
+    obj('floodlights', 'floodlights', 170, 104, 300, 260, { rightTowerLit: true, z: 5 }),
+    obj('ferry', 'ferry', 292, 196, 312, 142, { hull: '#7c3aed', body: '#f4f6f8', funnel: '#e84393', name: 'KMP MALAM', lights: true, litWindows: 9, wake: false, moored: true, z: 6 }),
+    obj('fuelTanks', 'fuelTanks', 30, 330, 150, 95, { z: 7 }),
+    obj('purpleContainer', 'container', 420, 398, 160, 62, { color: '#9333ea', code: 'MALAM-1', z: 7 }),
+    obj('cat', 'cat', 62, 268, 94, 64, { scale: 1.3, color: '#f4f6f8', z: 8 }),
+    obj('sign', 'sign', 36, 92, 196, 54, { text: 'PELABUHAN', color: '#1e3a8a', z: 9 }),
   ];
 }
 

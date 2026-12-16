@@ -16,16 +16,21 @@ Terminal Kontainer Pagi and Dermaga Malam Sorot to win, earning up to
 three stars per set.
 
 Every scene is generated from a seed, and the right picture is built by
-cloning the left and changing exactly seven things — each one an
-object-level harbour story readable at thumbnail size: the whole giant
-ferry sails away, the lighthouse stripes flip from red to blue, a crane
-moves across the dock, a container is repainted magenta or yellow, the
-harbour cat relocates or grows, the clock jumps from six to twelve, the
-truck and forklift swap places, three gulls or dock lamps go missing,
-and the terminal sign is re-lettered from PELABUHAN to DERMAGA. The
-panels are identical everywhere else, on every seed. Everything is drawn
-in canvas code with synthesised Web Audio bleeps: no libraries, no
-network, no image files.
+cloning the left and changing exactly seven things — bold harbour
+stories mixed with smaller fair observations: the whole giant ferry
+sails away, the lighthouse stripes flip from red to blue, a crane moves
+across the dock, a container is repainted magenta or yellow, the harbour
+cat relocates or grows, the clock jumps from six to twelve, a lifebuoy
+or a forklift crate goes missing, one gull of five flies off, the little
+ferry loses its mast flag, four night-ferry cabin windows go dark, a
+floodlight tower fails, and the terminal sign is re-lettered from
+PELABUHAN to DERMAGA. Each difference carries exactly one slim marker
+per panel, so the gold markers on screen always match the Found
+counter. The panels are identical everywhere else, on every seed.
+Set 3 is a floodlit night terminal in its own composition — warehouse,
+fuel tanks, mooring ropes and light reflections — not the dawn dock
+darkened. Everything is drawn in canvas code with synthesised Web Audio
+bleeps: no libraries, no network, no image files.
 
 ## Scoring
 

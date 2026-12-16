@@ -61,6 +61,24 @@ function drawBackground(ctx, scene) {
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
+  // Night set: floodlight reflections shimmering on the water, layered
+  // under the towers at fixed positions (identical in both panels).
+  if (scene.setIndex === 2) {
+    ctx.strokeStyle = '#ffd166';
+    ctx.lineWidth = 2.4;
+    for (const rx of [196, 426]) {
+      for (let i = 0; i < 7; i += 1) {
+        const y = set.horizon + 8 + i * 11;
+        const wobble = (i % 2 === 0 ? -4 : 4);
+        ctx.globalAlpha = 0.55 - i * 0.055;
+        ctx.beginPath();
+        ctx.moveTo(rx + wobble, y);
+        ctx.lineTo(rx + 22 - i + wobble, y);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
 
   // Dock.
   ctx.fillStyle = set.dock;
@@ -105,9 +123,10 @@ function drawFerry(ctx, o) {
   ctx.fillStyle = o.lights ? '#ffd166' : '#17365d';
   const winY = y + h * 0.08;
   for (let i = 0; i < 6; i += 1) ctx.fillRect(x + w * 0.24 + i * w * 0.075, winY, w * 0.05, h * 0.11);
-  // Cabin windows (lit at night).
+  // Cabin windows (lit at night; litWindows of them glow, the rest dark).
+  const litCount = o.litWindows ?? 9;
   for (let i = 0; i < 9; i += 1) {
-    ctx.fillStyle = o.lights ? '#ffe29a' : '#2e7ea6';
+    ctx.fillStyle = o.lights ? (i < litCount ? '#ffe29a' : '#1e293b') : '#2e7ea6';
     rr(ctx, x + w * 0.12 + i * w * 0.09, y + h * 0.32, w * 0.055, h * 0.13, 3);
     ctx.fill();
   }
@@ -123,13 +142,31 @@ function drawFerry(ctx, o) {
   ctx.moveTo(x + w * 0.16, y + h * 0.24);
   ctx.lineTo(x + w * 0.16, y - h * 0.14);
   ctx.stroke();
-  ctx.fillStyle = o.funnel;
-  ctx.beginPath();
-  ctx.moveTo(x + w * 0.16, y - h * 0.14);
-  ctx.lineTo(x + w * 0.24, y - h * 0.08);
-  ctx.lineTo(x + w * 0.16, y - h * 0.02);
-  ctx.closePath();
-  ctx.fill();
+  if (o.flag !== false) {
+    ctx.fillStyle = '#e63946';
+    ctx.beginPath();
+    ctx.moveTo(x + w * 0.16, y - h * 0.14);
+    ctx.lineTo(x + w * 0.26, y - h * 0.08);
+    ctx.lineTo(x + w * 0.16, y - h * 0.02);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // Mooring ropes to the dock bollards while the ferry is tied up.
+  if (o.moored) {
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(x + w * 0.08, y + h * 0.9);
+    ctx.lineTo(x + w * 0.02, y + h + 26);
+    ctx.moveTo(x + w * 0.92, y + h * 0.9);
+    ctx.lineTo(x + w * 0.98, y + h + 26);
+    ctx.stroke();
+    ctx.fillStyle = '#ffd166';
+    rr(ctx, x + w * 0.02 - 7, y + h + 24, 14, 16, 3);
+    ctx.fill();
+    rr(ctx, x + w * 0.98 - 7, y + h + 24, 14, 16, 3);
+    ctx.fill();
+  }
   if (o.name) {
     ctx.fillStyle = '#ffffff';
     ctx.font = `bold ${Math.max(13, h * 0.13)}px system-ui, sans-serif`;
@@ -185,17 +222,133 @@ function drawLighthouse(ctx, o) {
 }
 
 function drawBeam(ctx, o) {
-  const grad = ctx.createLinearGradient(o.x, o.y + 20, o.x + o.w, o.y + o.h);
+  // flip: the beam sweeps left from a lighthouse on the right.
+  const grad = o.flip
+    ? ctx.createLinearGradient(o.x + o.w, o.y + 20, o.x, o.y + o.h)
+    : ctx.createLinearGradient(o.x, o.y + 20, o.x + o.w, o.y + o.h);
   grad.addColorStop(0, 'rgba(255,209,102,0.85)');
   grad.addColorStop(1, 'rgba(255,209,102,0.05)');
   ctx.fillStyle = grad;
   ctx.beginPath();
-  ctx.moveTo(o.x, o.y + 8);
-  ctx.lineTo(o.x + o.w, o.y - 6);
-  ctx.lineTo(o.x + o.w, o.y + o.h);
-  ctx.lineTo(o.x, o.y + 30);
+  if (o.flip) {
+    ctx.moveTo(o.x + o.w, o.y + 8);
+    ctx.lineTo(o.x, o.y - 6);
+    ctx.lineTo(o.x, o.y + o.h);
+    ctx.lineTo(o.x + o.w, o.y + 30);
+  } else {
+    ctx.moveTo(o.x, o.y + 8);
+    ctx.lineTo(o.x + o.w, o.y - 6);
+    ctx.lineTo(o.x + o.w, o.y + o.h);
+    ctx.lineTo(o.x, o.y + 30);
+  }
   ctx.closePath();
   ctx.fill();
+}
+
+function drawWarehouse(ctx, o) {
+  const { x, y, w, h } = o;
+  ctx.fillStyle = '#1b2440';
+  rr(ctx, x, y + 22, w, h - 22, 4);
+  ctx.fill();
+  ctx.fillStyle = '#0f1526';
+  ctx.beginPath();
+  ctx.moveTo(x - 6, y + 24);
+  ctx.lineTo(x + w / 2, y - 4);
+  ctx.lineTo(x + w + 6, y + 24);
+  ctx.closePath();
+  ctx.fill();
+  // Lit warehouse windows (identical in both panels).
+  for (let row = 0; row < 2; row += 1) {
+    for (let i = 0; i < 5; i += 1) {
+      ctx.fillStyle = (i + row) % 2 === 0 ? '#ffe29a' : '#334155';
+      ctx.fillRect(x + 16 + i * (w - 40) / 5, y + 44 + row * 34, 22, 18);
+    }
+  }
+  ctx.fillStyle = '#0b1020';
+  ctx.fillRect(x + w * 0.4, y + h - 42, w * 0.2, 42);
+}
+
+function drawFuelTanks(ctx, o) {
+  const { x, y, w, h } = o;
+  for (let i = 0; i < 2; i += 1) {
+    const tx = x + i * (w / 2 + 4);
+    const tw = w / 2 - 4;
+    ctx.fillStyle = i === 0 ? '#94a3b8' : '#64748b';
+    rr(ctx, tx, y + 14, tw, h - 14, 8);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(tx + tw / 2, y + 14, tw / 2, 10, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#e84393';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(tx + 3, y + h * 0.45);
+    ctx.lineTo(tx + tw - 3, y + h * 0.45);
+    ctx.stroke();
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(tx + tw / 2 - 4, y - 2, 8, 12);
+  }
+}
+
+function drawFloodlights(ctx, o) {
+  const towers = [
+    { x: o.x + 30, lit: true },
+    { x: o.x + 260, lit: o.rightTowerLit !== false },
+  ];
+  for (const t of towers) {
+    const topY = o.y + 12;
+    const baseY = o.y + o.h;
+    if (t.lit) {
+      const cone = ctx.createLinearGradient(t.x, topY, t.x, baseY);
+      cone.addColorStop(0, 'rgba(255,209,102,0.34)');
+      cone.addColorStop(1, 'rgba(255,209,102,0.02)');
+      ctx.fillStyle = cone;
+      ctx.beginPath();
+      ctx.moveTo(t.x - 16, topY + 16);
+      ctx.lineTo(t.x + 16, topY + 16);
+      ctx.lineTo(t.x + 58, baseY);
+      ctx.lineTo(t.x - 58, baseY);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(t.x, topY + 18);
+    ctx.lineTo(t.x, baseY);
+    ctx.stroke();
+    ctx.fillStyle = '#1e293b';
+    rr(ctx, t.x - 24, topY, 48, 20, 4);
+    ctx.fill();
+    for (let i = 0; i < 4; i += 1) {
+      circle(ctx, t.x - 16 + i * 11, topY + 10, 4.2, t.lit ? '#ffd166' : '#334155');
+    }
+  }
+}
+
+function drawLifebuoy(ctx, o) {
+  const cx = o.x + o.w / 2;
+  const cy = o.y + o.h / 2;
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(cx, o.y + o.h);
+  ctx.lineTo(cx, o.y + o.h + 22);
+  ctx.stroke();
+  circle(ctx, cx, cy, o.w * 0.46, '#f8fafc');
+  ctx.strokeStyle = '#e63946';
+  ctx.lineWidth = o.w * 0.2;
+  for (let i = 0; i < 4; i += 1) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, o.w * 0.36, i * Math.PI / 2 + 0.35, i * Math.PI / 2 + 1.15);
+    ctx.stroke();
+  }
+  circle(ctx, cx, cy, o.w * 0.2, '#0e2a3a');
+  ctx.strokeStyle = '#f8fafc';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, o.w * 0.2, 0, Math.PI * 2);
+  ctx.stroke();
 }
 
 function drawCrane(ctx, o) {
@@ -321,10 +474,12 @@ function drawForklift(ctx, o) {
   ctx.fillStyle = '#334155';
   ctx.fillRect(x + w * 0.72, y + h * 0.04, 7, h * 0.74);
   ctx.fillRect(x + w * 0.72, y + h * 0.74, w * 0.26, 6);
-  ctx.fillStyle = '#b45309';
-  ctx.fillRect(x + w * 0.76, y + h * 0.44, w * 0.22, h * 0.3);
-  ctx.strokeStyle = '#78350f';
-  ctx.strokeRect(x + w * 0.76, y + h * 0.44, w * 0.22, h * 0.3);
+  if (o.crate !== false) {
+    ctx.fillStyle = '#b45309';
+    ctx.fillRect(x + w * 0.76, y + h * 0.44, w * 0.22, h * 0.3);
+    ctx.strokeStyle = '#78350f';
+    ctx.strokeRect(x + w * 0.76, y + h * 0.44, w * 0.22, h * 0.3);
+  }
   circle(ctx, x + w * 0.26, y + h * 0.82, h * 0.12, '#111827');
   circle(ctx, x + w * 0.6, y + h * 0.82, h * 0.12, '#111827');
 }
@@ -344,14 +499,14 @@ function drawCat(ctx, o) {
   ctx.beginPath();
   ctx.ellipse(cx, y + h * 0.66, w * 0.36, h * 0.34, 0, 0, Math.PI * 2);
   ctx.fill();
-  // Head + ears.
+  // Head + tall unmistakable ears.
   ctx.beginPath();
-  ctx.moveTo(cx - w * 0.26, y + h * 0.2);
-  ctx.lineTo(cx - w * 0.3, y - h * 0.06);
-  ctx.lineTo(cx - w * 0.08, y + h * 0.08);
-  ctx.moveTo(cx + w * 0.26, y + h * 0.2);
-  ctx.lineTo(cx + w * 0.3, y - h * 0.06);
-  ctx.lineTo(cx + w * 0.08, y + h * 0.08);
+  ctx.moveTo(cx - w * 0.27, y + h * 0.22);
+  ctx.lineTo(cx - w * 0.32, y - h * 0.16);
+  ctx.lineTo(cx - w * 0.06, y + h * 0.06);
+  ctx.moveTo(cx + w * 0.27, y + h * 0.22);
+  ctx.lineTo(cx + w * 0.32, y - h * 0.16);
+  ctx.lineTo(cx + w * 0.06, y + h * 0.06);
   ctx.fill();
   circle(ctx, cx, y + h * 0.24, w * 0.27, o.color);
   // Face.
@@ -385,15 +540,18 @@ function drawGulls(ctx, o) {
   const spots = [
     { x: 176, y: 62 }, { x: 262, y: 42 }, { x: 356, y: 66 }, { x: 448, y: 44 }, { x: 538, y: 74 },
   ];
-  ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 4;
   ctx.lineCap = 'round';
   spots.slice(0, o.count).forEach((g) => {
-    ctx.beginPath();
-    ctx.moveTo(g.x - 22, g.y + 6);
-    ctx.quadraticCurveTo(g.x - 8, g.y - 8, g.x, g.y + 2);
-    ctx.quadraticCurveTo(g.x + 8, g.y - 8, g.x + 22, g.y + 6);
-    ctx.stroke();
+    // Dark under-stroke so white gulls stay countable against clouds.
+    for (const [style, width] of [['rgba(15,23,42,0.55)', 7], ['#ffffff', 4]]) {
+      ctx.strokeStyle = style;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(g.x - 22, g.y + 6);
+      ctx.quadraticCurveTo(g.x - 8, g.y - 8, g.x, g.y + 2);
+      ctx.quadraticCurveTo(g.x + 8, g.y - 8, g.x + 22, g.y + 6);
+      ctx.stroke();
+    }
     circle(ctx, g.x, g.y + 3, 3.4, '#ffffff');
   });
 }
@@ -537,17 +695,25 @@ const PAINTERS = {
   sign: drawSign,
   lamps: drawLamps,
   bollards: drawBollards,
+  warehouse: drawWarehouse,
+  fuelTanks: drawFuelTanks,
+  floodlights: drawFloodlights,
+  lifebuoy: drawLifebuoy,
 };
 
 function ringEllipse(ctx, b, stroke, width, dashed, pulse = 0) {
-  // A dark under-stroke first, so gold and cyan rings stay readable on the
-  // pale morning sky of Set 2 as well as on the dark dawn/night skies.
+  // A slim rounded-rectangle ring hugging the target object, so the marker
+  // reads as a precise pointer instead of covering the artwork. A dark
+  // under-stroke keeps gold and cyan readable on pale and dark skies.
+  // Each found difference draws exactly one ring per panel, so the marker
+  // count on screen always equals the Found counter.
+  const pad = 5 + pulse;
   ctx.save();
-  if (dashed) ctx.setLineDash([10, 7]);
+  if (dashed) ctx.setLineDash([9, 6]);
   ctx.beginPath();
-  ctx.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w / 2 + 7 + pulse, b.h / 2 + 7 + pulse, 0, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(20,16,8,0.62)';
-  ctx.lineWidth = width + 3;
+  ctx.roundRect(b.x - pad, b.y - pad, b.w + pad * 2, b.h + pad * 2, 12);
+  ctx.strokeStyle = 'rgba(20,16,8,0.55)';
+  ctx.lineWidth = width + 2.2;
   ctx.stroke();
   ctx.strokeStyle = stroke;
   ctx.lineWidth = width;
@@ -570,14 +736,14 @@ export function drawPanel(ctx, scene, game, side, nowMs = 0) {
     if (!d.found) continue;
     const boxes = side === 'left' ? d.leftBoxes : d.rightBoxes;
     const fresh = game.feedback && game.feedback.type === 'found' && game.feedback.diff.id === d.id;
-    const pulse = fresh ? Math.max(0, 7 - (nowMs - game.feedbackAt) / 90) : 0;
-    for (const b of boxes) ringEllipse(ctx, b, '#ffd166', 3.4, false, pulse);
+    const pulse = fresh ? Math.max(0, 4 - (nowMs - game.feedbackAt) / 110) : 0;
+    for (const b of boxes) ringEllipse(ctx, b, '#ffd166', 2.6, false, pulse);
   }
   // Cyan dashed hint ring — unmistakably different from a gold find ring.
   if (level.hint && !level.hint.found) {
     const boxes = side === 'left' ? level.hint.leftBoxes : level.hint.rightBoxes;
-    const pulse = 2 + Math.sin(nowMs / 220) * 1.6;
-    for (const b of boxes) ringEllipse(ctx, b, '#22d3ee', 4.4, true, pulse);
+    const pulse = 1.2 + Math.sin(nowMs / 220) * 1.1;
+    for (const b of boxes) ringEllipse(ctx, b, '#22d3ee', 3.4, true, pulse);
   }
   // Wrong-click flash.
   if (game.feedback && game.feedback.type === 'wrong' && game.feedback.side === side) {
