@@ -8,9 +8,12 @@
 //
 // The game, in judging-criteria order:
 // 1. Complete spot-the-difference, visible in the screenshots: two
-//    near-identical harbour pictures side by side, slim gold rings on the
-//    differences already found (on both panels), several differences still
-//    unfound, and dominant Found n/7 + "n differences left" + timer HUD.
+//    near-identical pixel-art harbour pictures side by side, slim gold
+//    rings on the differences already found (on both panels; gold means
+//    a confirmed find, cyan dashes mean the hint, white frames are
+//    decoration), several differences still unfound, and a compact
+//    Found n/7 + "n differences left" + timer HUD. One red-and-yellow
+//    ferry is the signature across all three sets.
 // 2. Fun and depth: 3 sets x 7 differences, every one a big object-level
 //    harbour story readable at thumbnail size (a giant ferry gone whole,
 //    a crane moved far or vanished, total palette flips, a harbour cat
