@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry at Dawn — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⛴</span>
+      <div>
+        <h1>Ferry at Dawn</h1>
+        <p>Spot the difference · 3 harbour sets</p>
+      </div>
+    </div>
+    <div class="hud-main" aria-live="polite">
+      <div class="hud-big" id="found-counter">Found 0/7</div>
+      <div class="hud-big timer" id="timer-counter">2:00</div>
+    </div>
+    <div class="hud-side">
+      <span class="pill" id="remaining-counter">7 differences left</span>
+      <span class="pill" id="score-counter">Total Score 0</span>
+      <span class="pill" id="mistake-counter">Mistakes 0/3</span>
+      <span class="pill" id="streak-counter">Streak ×1</span>
+    </div>
+    <div class="hud-actions">
+      <button id="hint-button" type="button">Hint −150</button>
+      <button id="restart-button" type="button">Restart Set</button>
+      <button id="menu-button" type="button">Menu</button>
+      <button id="sound-button" type="button">Sound: On</button>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <span id="set-label">Dermaga Fajar — Set 1 of 3</span>
+    <span id="set-dots">Set 1 ☆☆☆ · Set 2 ☆☆☆ · Set 3 ☆☆☆</span>
+    <span class="keys">Keys: H hint · R restart · Enter start/next · Esc menu</span>
+  </div>
+
+  <section class="panels" aria-label="Two harbour pictures to compare">
+    <figure class="panel">
+      <figcaption>Picture A — the original harbour</figcaption>
+      <canvas id="left-canvas" width="620" height="470"></canvas>
+    </figure>
+    <figure class="panel">
+      <figcaption>Picture B — 7 things changed. Click either picture!</figcaption>
+      <canvas id="right-canvas" width="620" height="470"></canvas>
+    </figure>
+
+    <div class="card menu-card" id="menu-card">
+      <h2>Ferry at Dawn</h2>
+      <p>Two harbour pictures, seven bold differences. The giant ferry, the
+      lighthouse, the cranes and one very large harbour cat are hiding
+      changes in plain sight.</p>
+      <ul>
+        <li>Click <strong>either picture</strong> — a gold ring marks the find on both.</li>
+        <li>Finds pay <strong>100 × streak</strong> (up to ×4). A clean set scores 2200.</li>
+        <li>A wrong click costs <strong>5 seconds</strong>; 3 mistakes fail the set.</li>
+        <li>A hint costs <strong>150 points</strong> and rings one difference in cyan dashes.</li>
+        <li>Clear all 3 sets: dawn dock, morning terminal, floodlit night dock.</li>
+      </ul>
+      <button id="play-button" type="button" class="primary">▶ Play</button>
+    </div>
+  </section>
+
+  <div class="complete-strip" id="complete-card" hidden>
+    <strong id="complete-title">Set Complete!</strong>
+    <span class="stars" id="complete-stars">★★★</span>
+    <span id="complete-text">7/7 found</span>
+    <button id="next-button" type="button" class="primary">Next Set →</button>
+    <button id="retry-button" type="button" class="primary" hidden>Retry Set</button>
+  </div>
+
+  <p class="message" id="message-line" aria-live="polite">Welcome to the harbour.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
