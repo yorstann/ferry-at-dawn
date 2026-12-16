@@ -41,15 +41,16 @@ function diff(id, objectId, label, leftBoxes, rightBoxes, objectIds = null) {
 }
 
 function setOneDifferences(right) {
-  const ferryBox = box(138, 188, 438, 176);
+  // Marker boxes hug each object's core so gold rings stay separate finds.
+  const ferryBox = box(92, 206, 436, 138);
   const lighthouseBox = box(22, 92, 84, 224);
-  const craneLeft = box(108, 82, 152, 150);
-  const craneRight = box(378, 82, 152, 150);
+  const craneLeft = box(122, 88, 124, 124);
+  const craneRight = box(392, 88, 124, 124);
   const orangeBox = box(26, 394, 172, 66);
-  const catLeft = box(58, 330, 98, 66);
-  const catRight = box(282, 402, 98, 66);
+  const catLeft = box(48, 318, 120, 84);
+  const catRight = box(322, 394, 120, 84);
   const truckBox = box(438, 386, 164, 84);
-  const gullsBox = box(240, 24, 350, 82);
+  const gullsBox = box(240, 20, 350, 62);
 
   find(right, 'ferry').visible = false;
   find(right, 'lighthouse').stripe = '#2563eb';
@@ -57,8 +58,8 @@ function setOneDifferences(right) {
   crane.x = 378;
   find(right, 'orangeContainer').visible = false;
   const cat = find(right, 'cat');
-  cat.x = 282;
-  cat.y = 402;
+  cat.x = 330;
+  cat.y = 400;
   find(right, 'truck').visible = false;
   find(right, 'gulls').count = 1;
 
@@ -76,25 +77,25 @@ function setOneDifferences(right) {
 function setTwoDifferences(right) {
   const hangingBox = box(74, 188, 116, 56);
   const greenBox = box(182, 394, 112, 54);
-  const boatLeft = box(52, 266, 154, 68);
-  const boatRight = box(404, 266, 154, 68);
+  const boatLeft = box(46, 262, 166, 72);
+  const boatRight = box(398, 262, 166, 72);
   const clockBox = box(518, 62, 78, 130);
-  const smallFerryBox = box(232, 200, 168, 62);
+  const smallFerryBox = box(214, 198, 212, 66);
   const forkliftBox = box(428, 394, 112, 72);
   const catBox = box(260, 288, 72, 50);
-  const catBigBox = box(240, 260, 114, 78);
+  const catBigBox = box(228, 246, 140, 96);
 
   find(right, 'hangingContainer').visible = false;
   find(right, 'greenContainer').color = '#e84393';
   const boat = find(right, 'fishingBoat');
-  boat.x = 404;
+  boat.x = 398;
   const clock = find(right, 'clockTower');
   clock.hour = 12;
   clock.roofColor = '#2563eb';
   find(right, 'smallFerry').visible = false;
   find(right, 'forklift').visible = false;
   const cat = find(right, 'cat');
-  cat.scale = 1.6;
+  cat.scale = 2.1;
   cat.x = 240;
   cat.y = 260;
   cat.w = 114;
@@ -116,8 +117,8 @@ function setTwoDifferences(right) {
 function setThreeDifferences(right) {
   // Marker boxes hug each object's core so the seven gold rings in the
   // complete frame stay seven separate finds, never one merged mass.
-  const ferryLeft = box(282, 212, 318, 118);
-  const ferryRight = box(62, 212, 318, 118);
+  const ferryLeft = box(202, 206, 376, 120);
+  const ferryRight = box(42, 206, 376, 120);
   const beamBox = box(462, 72, 96, 50);
   const purpleBox = box(420, 398, 160, 62);
   const craneBox = box(256, 72, 98, 116);
@@ -127,7 +128,7 @@ function setThreeDifferences(right) {
   const floodBox = box(416, 132, 78, 76);
 
   const ferry = find(right, 'ferry');
-  ferry.x = 28;
+  ferry.x = 10;
   ferry.wake = true;
   ferry.moored = false;
   find(right, 'beam').visible = false;
