@@ -100,9 +100,8 @@ function setOneObjects() {
 function setTwoObjects() {
   return [
     obj('craneA', 'crane', 38, 56, 152, 280, { color: '#e63946', z: 3 }),
-    obj('craneB', 'crane', 326, 50, 152, 286, { color: '#2563eb', z: 3 }),
     obj('clockTower', 'clockTower', 518, 62, 78, 272, { hour: 6, z: 4 }),
-    obj('smallFerry', 'ferry', 248, 208, 134, 58, { hull: '#0ea5a4', body: '#f4f6f8', funnel: '#f59e0b', name: '', lights: false, wake: true, small: true, flag: true, z: 5 }),
+    obj('smallFerry', 'ferry', 235, 198, 160, 68, { hull: '#e63946', body: '#fff3b0', funnel: '#ffd60a', name: '', lights: false, wake: true, small: true, flag: true, z: 5 }),
     obj('hangingContainer', 'container', 74, 188, 116, 56, { color: '#eab308', code: 'LIFT-3', hanging: true, z: 6 }),
     obj('fishingBoat', 'fishingBoat', 52, 266, 154, 68, { hull: '#b45309', z: 6 }),
     obj('wallBlue', 'container', 182, 338, 112, 54, { color: '#2563eb', code: 'BIRU-2', z: 6 }),
@@ -128,7 +127,7 @@ function setThreeObjects() {
     obj('crane', 'crane', 238, 60, 130, 220, { color: '#ffd166', z: 3 }),
     obj('lighthouse', 'lighthouse', 548, 96, 58, 180, { stripe: '#e63946', z: 4 }),
     obj('floodlights', 'floodlights', 170, 104, 300, 260, { rightTowerLit: true, z: 5 }),
-    obj('ferry', 'ferry', 292, 196, 312, 142, { hull: '#7c3aed', body: '#f4f6f8', funnel: '#e84393', name: 'KMP MALAM', lights: true, litWindows: 9, wake: false, moored: true, z: 6 }),
+    obj('ferry', 'ferry', 292, 196, 312, 142, { hull: '#e63946', body: '#fff3b0', funnel: '#ffd60a', name: 'KMP MALAM', lights: true, litWindows: 9, wake: false, moored: true, z: 6 }),
     obj('fuelTanks', 'fuelTanks', 30, 330, 150, 95, { z: 7 }),
     obj('purpleContainer', 'container', 420, 398, 160, 62, { color: '#9333ea', code: 'MALAM-1', z: 7 }),
     obj('cat', 'cat', 62, 268, 94, 64, { scale: 1.3, color: '#f4f6f8', z: 8 }),

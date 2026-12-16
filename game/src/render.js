@@ -207,10 +207,13 @@ function drawCat(p, o) {
   // Tail.
   R(p, x + w * 0.84, y + h * 0.3, 10, h * 0.5, o.color);
   R(p, x + w * 0.84, y + h * 0.2, 10, 10, o.color);
-  // Body + head (chunky blocks).
+  // Body + head (chunky blocks, same proportions at every size).
   outline(p, x + w * 0.12, y + h * 0.42, w * 0.76, h * 0.56);
   R(p, x + w * 0.12, y + h * 0.42, w * 0.76, h * 0.56, o.color);
+  R(p, cx - w * 0.34, y + h * 0.04, w * 0.68, h * 0.52, '#14081f');
   R(p, cx - w * 0.3, y + h * 0.08, w * 0.6, h * 0.44, o.color);
+  // Cream chest patch.
+  R(p, cx - w * 0.14, y + h * 0.58, w * 0.28, h * 0.3, '#fff7ed');
   // Ears (stepped).
   R(p, cx - w * 0.3, y - h * 0.08, w * 0.16, h * 0.2, o.color);
   R(p, cx + w * 0.14, y - h * 0.08, w * 0.16, h * 0.2, o.color);
@@ -230,11 +233,11 @@ function drawGulls(p, o) {
     { x: 176, y: 62 }, { x: 262, y: 42 }, { x: 356, y: 66 }, { x: 448, y: 44 }, { x: 538, y: 74 },
   ];
   spots.slice(0, o.count).forEach((g) => {
-    R(p, g.x - 22, g.y, 16, 6, '#14081f');
-    R(p, g.x + 6, g.y, 16, 6, '#14081f');
-    R(p, g.x - 22, g.y - 3, 16, 6, '#ffffff');
-    R(p, g.x + 6, g.y - 3, 16, 6, '#ffffff');
-    R(p, g.x - 4, g.y + 2, 8, 7, '#ffffff');
+    R(p, g.x - 28, g.y + 1, 22, 7, '#14081f');
+    R(p, g.x + 6, g.y + 1, 22, 7, '#14081f');
+    R(p, g.x - 28, g.y - 3, 22, 7, '#ffffff');
+    R(p, g.x + 6, g.y - 3, 22, 7, '#ffffff');
+    R(p, g.x - 5, g.y + 2, 10, 8, '#ffffff');
   });
 }
 
@@ -275,7 +278,10 @@ function drawSign(p, o, texts) {
   const { x, y, w, h } = o;
   R(p, x + w * 0.14, y + h, 10, 26, '#14081f');
   R(p, x + w * 0.8, y + h, 10, 26, '#14081f');
-  outline(p, x, y, w, h, '#ffd60a');
+  // Decorative frame is white — never gold, so it can never be mistaken
+  // for a gold find marker (gold = found, cyan dashed = hint, white =
+  // decoration).
+  outline(p, x, y, w, h, '#f8fafc');
   R(p, x, y, w, h, o.color);
   texts.push({ text: o.text, x: x + w / 2, y: y + h / 2 + 11, size: 30, color: '#ffffff' });
 }

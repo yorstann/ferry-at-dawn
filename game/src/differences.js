@@ -79,7 +79,7 @@ function setTwoDifferences(right) {
   const boatLeft = box(52, 266, 154, 68);
   const boatRight = box(404, 266, 154, 68);
   const clockBox = box(518, 62, 78, 130);
-  const smallFerryBox = box(248, 208, 134, 58);
+  const smallFerryBox = box(235, 198, 160, 68);
   const forkliftBox = box(428, 394, 112, 72);
   const catBox = box(260, 288, 72, 50);
   const catBigBox = box(240, 260, 114, 78);

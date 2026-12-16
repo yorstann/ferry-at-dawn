@@ -30,10 +30,13 @@
 //    Audio bleeps.
 // 4. Look and originality: an Indonesian dawn harbour drawn entirely in
 //    code as chunky pixel art — low-resolution sprites scaled up sharp
-//    with thick dark outlines and saturated colour blocks: a giant
-//    red-and-yellow ferry as hero, striped lighthouse, container
-//    cranes, a giant harbour cat — across magenta-orange dawn, bright
-//    day and neon night, instantly distinct at thumbnail size.
+//    with thick dark outlines and saturated colour blocks. The signature
+//    is one red-and-yellow ferry (KMP FAJAR by day, KMP MALAM at night)
+//    in the same colours and silhouette across all three environments —
+//    magenta-orange dawn, bright day and neon night — so the harbour
+//    world is recognised at thumbnail size, not just the pixel style.
+//    Gold means a confirmed find, cyan dashes mean the hint, and white
+//    frames are decoration: the three visual languages never mix.
 //
 // Scoring (so every screenshot number recomputes): a find pays
 // 100 x streak, the streak rising per consecutive find (x1, x2, x3, cap
