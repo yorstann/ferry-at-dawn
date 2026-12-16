@@ -48,12 +48,13 @@
 // the run. A hint deducts 150 points. A wrong click deducts 5 seconds
 // and one mistake; mistakes are counted per set (0/3 at each set start,
 // three fail the set). The four screenshots are one run on one locked
-// seed: cover 300 = 100+200 (Set 1, 2/7, mistakes 0/3); tense 3450 =
-// 2200 + 100+200+300+400+400 - 150 (Set 2, 5/7, mistakes 1/3); hint
-// 4400 = 4250 + 100+200 - 150 (Set 3, 2/7, mistakes 0/3); complete
-// 6300 = 4250 + 2200 - 150 (the same Set 3 puzzle, 7/7, 3 stars).
-// Cumulative before Set 3 is 4250 = 2200 + (2200 - 150), Set 2's hint
-// already paid. Set 3 timer pacing is honest: 2/7 at 1:22, then five
+// seed: tense 3450 = 2200 + 100+200+300+400+400 - 150 (Set 2, 5/7,
+// mistakes 1/3); cover 4550 = 4250 + 100+200 (Set 3 neon night, 2/7,
+// mistakes 0/3, the giant KMP MALAM ferry still hidden); hint 4400 =
+// 4550 - 150 (the same Set 3 puzzle moments later); complete 6300 =
+// 4250 + 2200 - 150 (the same puzzle, 7/7, 3 stars). Cumulative before
+// Set 3 is 4250 = 2200 + (2200 - 150), Set 2's hint already paid.
+// Set 3 timer pacing is honest: 2/7 at 1:24, hint at 1:22, then five
 // finds in 36 seconds to 7/7 at 0:46.
 //
 // Serve it locally with `node serve.ts --port 8124`, then open the local

@@ -44,12 +44,14 @@ hint deducts **150 points** from the total; a wrong click deducts
 to 0/3 at the start of every set — three mistakes within one set fail
 that set. Restarting a set rolls the total back to its value at that
 set's start. The screenshots show one continuous run on a single locked
-seed (Set 1, Set 2, then Set 3 twice — the hint and complete frames are
-the same puzzle) under this formula: 300 = 100+200; 3450 = 2200 +
-100+200+300+400+400 − 150; 4400 = 4250 + 100+200 − 150; 6300 = 4250 +
-2200 − 150. Cumulative before Set 3 is 4250 = 2200 + (2200 − 150),
-because Set 2's hint was already paid. Mistakes per set in the run:
-Set 1 = 0, Set 2 = 1, Set 3 = 0. Set 3 timer pacing: 2/7 at 1:22,
+seed under this formula: tense 3450 = 2200 + 100+200+300+400+400 − 150
+(Set 2, 5/7); cover 4550 = 4250 + 100+200 (Set 3 neon night, 2/7, the
+giant KMP MALAM ferry still hidden — the most dramatic moment leads);
+hint 4400 = 4550 − 150 (the same Set 3 puzzle moments later, hint ring
+on the ferry); complete 6300 = 4250 + 2200 − 150 (the same puzzle,
+7/7). Cumulative before Set 3 is 4250 = 2200 + (2200 − 150), because
+Set 2's hint was already paid. Mistakes per set in the run: Set 1 = 0,
+Set 2 = 1, Set 3 = 0. Set 3 timer pacing: 2/7 at 1:24, hint at 1:22,
 then five finds in 36 seconds to 7/7 at 0:46. Finishing a set awards
 1–3 stars (3★: no mistakes and at least 40% of the time left; 2★: at
 most one mistake; otherwise 1★).

@@ -111,11 +111,17 @@ function drawFerry(p, o, texts) {
   R(p, x + w * 0.06, y + h * 0.2, w * 0.8, h * 0.34, o.body);
   R(p, x + w * 0.6, y + h * 0.04, w * 0.24, h * 0.18, o.body);
   for (let i = 0; i < 4; i += 1) R(p, x + w * 0.63 + i * w * 0.055, y + h * 0.09, w * 0.04, h * 0.08, o.lights ? '#ffe66d' : '#155e75');
-  // Funnel + mast flag.
-  R(p, x + w * 0.3, y - h * 0.08, w * 0.1, h * 0.3, o.funnel);
-  R(p, x + w * 0.3, y - h * 0.08, w * 0.1, h * 0.08, '#14081f');
-  R(p, x + w * 0.16, y - h * 0.16, 5, h * 0.38, '#14081f');
-  R(p, x + w * 0.16 + 5, y - h * 0.16, w * 0.09, h * 0.09, '#e63946');
+  // Funnel + mast flag (oversized, part of the ferry signature).
+  R(p, x + w * 0.28, y - h * 0.12, w * 0.14, h * 0.34, o.funnel);
+  R(p, x + w * 0.28, y - h * 0.12, w * 0.14, h * 0.09, '#14081f');
+  R(p, x + w * 0.28, y + h * 0.08, w * 0.14, h * 0.05, '#14081f');
+  R(p, x + w * 0.16, y - h * 0.2, 5, h * 0.42, '#14081f');
+  R(p, x + w * 0.16 + 5, y - h * 0.2, w * 0.12, h * 0.12, '#e63946');
+  R(p, x + w * 0.16 + 5, y - h * 0.2, w * 0.12, h * 0.04, '#ffd60a');
+  // White hull stripe + bow wave pixels.
+  R(p, x, y + h * 0.6, w * 0.9, h * 0.05, '#ffffff');
+  R(p, x + w * 0.92, y + h * 0.88, w * 0.08, 5, '#ecfeff');
+  R(p, x + w * 0.96, y + h * 0.94, w * 0.06, 5, '#ecfeff');
   // Square cabin windows.
   for (let i = 0; i < 9; i += 1) {
     R(p, x + w * 0.12 + i * w * 0.09, y + h * 0.32, w * 0.055, h * 0.13, o.lights ? '#ffe66d' : '#155e75');
@@ -137,7 +143,7 @@ function drawLighthouse(p, o) {
 
 function drawBeam(p, o) {
   p.save();
-  p.globalAlpha = 0.5;
+  p.globalAlpha = 0.68;
   const steps = 8;
   for (let i = 0; i < steps; i += 1) {
     const t = i / steps;
@@ -257,8 +263,8 @@ function drawClockTower(p, o) {
   const { x, y, w, h } = o;
   outline(p, x + w * 0.18, y + h * 0.3, w * 0.64, h * 0.7);
   R(p, x + w * 0.18, y + h * 0.3, w * 0.64, h * 0.7, '#f8fafc');
-  R(p, x + w * 0.1, y + h * 0.2, w * 0.8, h * 0.12, '#e63946');
-  R(p, x + w * 0.3, y + h * 0.06, w * 0.4, h * 0.16, '#e63946');
+  R(p, x + w * 0.1, y + h * 0.2, w * 0.8, h * 0.12, o.roofColor || '#e63946');
+  R(p, x + w * 0.3, y + h * 0.06, w * 0.4, h * 0.16, o.roofColor || '#e63946');
   // Pixel clock face (big, so six-vs-twelve reads at thumbnail size).
   const fx = x + w * 0.16;
   const fy = y + h * 0.34;
@@ -384,18 +390,22 @@ function drawScene(p, scene, texts) {
 }
 
 function ringBox(ctx, b, stroke, width, dashed, pulse = 0) {
-  // Slim precise marker hugging the target; exactly one per found
-  // difference per panel, so markers always equal the Found counter.
-  const pad = 5 + pulse;
+  // Theatrical marker hugging the target: thick stroke with a controlled
+  // glow; exactly one per found difference per panel, so markers always
+  // equal the Found counter. Gold = found, cyan dashed = hint.
+  const pad = 6 + pulse;
   ctx.save();
-  if (dashed) ctx.setLineDash([9, 6]);
+  if (dashed) ctx.setLineDash([11, 7]);
   ctx.beginPath();
-  ctx.roundRect(b.x - pad, b.y - pad, b.w + pad * 2, b.h + pad * 2, 10);
-  ctx.strokeStyle = 'rgba(20,8,31,0.6)';
-  ctx.lineWidth = width + 2.4;
+  ctx.roundRect(b.x - pad, b.y - pad, b.w + pad * 2, b.h + pad * 2, 12);
+  ctx.strokeStyle = 'rgba(20,8,31,0.65)';
+  ctx.lineWidth = width + 3;
   ctx.stroke();
+  ctx.shadowColor = stroke;
+  ctx.shadowBlur = 12;
   ctx.strokeStyle = stroke;
   ctx.lineWidth = width;
+  ctx.stroke();
   ctx.stroke();
   ctx.restore();
 }
@@ -427,12 +437,12 @@ export function drawPanel(ctx, scene, game, side, nowMs = 0) {
     const boxes = side === 'left' ? d.leftBoxes : d.rightBoxes;
     const fresh = game.feedback && game.feedback.type === 'found' && game.feedback.diff.id === d.id;
     const pulse = fresh ? Math.max(0, 4 - (nowMs - game.feedbackAt) / 110) : 0;
-    for (const b of boxes) ringBox(ctx, b, '#ffd60a', 2.8, false, pulse);
+    for (const b of boxes) ringBox(ctx, b, '#ffd60a', 4.4, false, pulse);
   }
   if (level.hint && !level.hint.found) {
     const boxes = side === 'left' ? level.hint.leftBoxes : level.hint.rightBoxes;
     const pulse = 1.2 + Math.sin(nowMs / 220) * 1.1;
-    for (const b of boxes) ringBox(ctx, b, '#22d3ee', 3.6, true, pulse);
+    for (const b of boxes) ringBox(ctx, b, '#22d3ee', 5.2, true, pulse);
   }
   if (game.feedback && game.feedback.type === 'wrong' && game.feedback.side === side) {
     const { x, y } = game.feedback;

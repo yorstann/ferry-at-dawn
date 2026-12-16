@@ -6,11 +6,14 @@
 // reset per set), a hint costs 150, a wrong click costs 5 seconds and one
 // per-set mistake. A clean set pays 100+200+300+400+400+400+400 = 2200.
 //
-//   cover    Set 1, 2/7 found, Total Score 300 (= 100+200), 1:38 of 2:00,
-//            mistakes 0/3 — the giant ferry difference is still unfound.
+//   cover    Set 3 (neon night), 2/7 found, Total Score 4550
+//            (= 4250 + 100+200), 1:24 of 1:30, mistakes 0/3 — the giant
+//            night ferry KMP MALAM is the hero and its move is still
+//            unfound, so the cover shows the most dramatic moment.
 //   tense    Set 2, 5/7, score 3450 (= 2200 + 100+200+300+400+400 - 150),
 //            0:24 of 1:40, mistakes 1/3, cyan hint ring live on the clock.
-//   hint     Set 3, 2/7, score 4400 (= 4250 + 100+200 - 150), 1:22 of 1:30,
+//   hint     The SAME Set 3 puzzle as the cover, moments later: the hint
+//            was just bought, so 2/7, score 4400 (= 4550 - 150), 1:22,
 //            mistakes 0/3, cyan hint ring on the moved night ferry.
 //   complete The SAME Set 3 puzzle, 7/7, score 6300 (= 4250 + 2200 - 150),
 //            0:46 left (five finds in 36 honest seconds), 3 stars.
@@ -39,10 +42,9 @@ function elapse(game, seconds) {
   updateGame(game, seconds);
 }
 
-function stageCover(game) {
+function openingSetOne(game) {
   clickDiff(game, 's1-lighthouse', 'left');
   clickDiff(game, 's1-orange', 'right');
-  elapse(game, 22); // 2:00 -> 1:38
 }
 
 function finishSetOne(game) {
@@ -75,11 +77,17 @@ function finishSetTwo(game) {
   nextLevel(game);
 }
 
-function stageHint(game) {
+function stageCover(game) {
+  // The cover is the neon night set mid-run: two finds banked, the giant
+  // KMP MALAM ferry difference still hidden, no hint bought yet.
   clickDiff(game, 's3-purple', 'left');
   clickDiff(game, 's3-floodlight');
+  elapse(game, 6); // 1:30 -> 1:24
+}
+
+function stageHint(game) {
   if (!useHint(game, 1000)) throw new Error('staging hint failed in Set 3');
-  elapse(game, 8); // 1:30 -> 1:22
+  elapse(game, 2); // 1:24 -> 1:22
 }
 
 function stageComplete(game) {
@@ -93,23 +101,29 @@ function stageComplete(game) {
 
 export function stageShot(game, name) {
   startRun(game);
-  if (name === 'cover') {
-    stageCover(game);
-  } else if (name === 'tense') {
-    stageCover(game);
+  if (name === 'tense') {
+    openingSetOne(game);
     finishSetOne(game);
     stageTense(game);
-  } else if (name === 'hint') {
-    stageCover(game);
+  } else if (name === 'cover') {
+    openingSetOne(game);
     finishSetOne(game);
     stageTense(game);
     finishSetTwo(game);
+    stageCover(game);
+  } else if (name === 'hint') {
+    openingSetOne(game);
+    finishSetOne(game);
+    stageTense(game);
+    finishSetTwo(game);
+    stageCover(game);
     stageHint(game);
   } else if (name === 'complete') {
-    stageCover(game);
+    openingSetOne(game);
     finishSetOne(game);
     stageTense(game);
     finishSetTwo(game);
+    stageCover(game);
     stageHint(game);
     stageComplete(game);
   } else {

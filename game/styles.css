@@ -16,47 +16,47 @@ body {
 .app {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 8px 12px 6px;
+  padding: 5px 6px 4px;
 }
 
 .hud {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   flex-wrap: wrap;
 }
 
-.brand { display: flex; align-items: center; gap: 8px; min-width: 190px; }
-.brand-mark { font-size: 28px; }
+.brand { display: flex; align-items: center; gap: 7px; min-width: 168px; }
+.brand-mark { font-size: 23px; }
 .brand h1 {
   margin: 0;
-  font-size: 21px;
+  font-size: 18px;
   letter-spacing: 1px;
   font-family: "Courier New", monospace;
   text-transform: uppercase;
 }
-.brand p { margin: 1px 0 0; font-size: 11.5px; color: #c4b5fd; font-family: "Courier New", monospace; }
+.brand p { margin: 0; font-size: 10.5px; color: #c4b5fd; font-family: "Courier New", monospace; }
 
 .hud-main {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin: 0 auto;
 }
 
 .hud-big {
-  font-size: 29px;
+  font-size: 26px;
   font-weight: 800;
   font-family: "Courier New", monospace;
   background: #1e1038;
   border: 3px solid #f8fafc;
   border-radius: 4px;
   box-shadow: 4px 4px 0 #000000;
-  padding: 2px 14px;
-  min-width: 172px;
+  padding: 1px 12px;
+  min-width: 158px;
   text-align: center;
 }
 
-.hud-big.timer { border-color: #22d3ee; min-width: 118px; }
+.hud-big.timer { border-color: #22d3ee; min-width: 108px; }
 .hud-big.timer.urgent { border-color: #ef4444; color: #fecaca; }
 
 .hud-side { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -65,8 +65,8 @@ body {
   border: 2px solid #8b7fd4;
   border-radius: 4px;
   box-shadow: 3px 3px 0 #000000;
-  padding: 4px 10px;
-  font-size: 14.5px;
+  padding: 3px 8px;
+  font-size: 13.5px;
   font-weight: 750;
   font-family: "Courier New", monospace;
   color: #ffffff;
@@ -81,8 +81,8 @@ button {
   border: 2px solid #8b7fd4;
   border-radius: 4px;
   box-shadow: 3px 3px 0 #000000;
-  padding: 5px 11px;
-  font-size: 13.5px;
+  padding: 4px 9px;
+  font-size: 12.5px;
   font-weight: 700;
   font-family: "Courier New", monospace;
   cursor: pointer;
@@ -94,38 +94,38 @@ button.primary { background: #b45309; border-color: #f8fafc; font-size: 15px; pa
 
 .subbar {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
   align-items: baseline;
-  margin: 6px 2px 5px;
-  font-size: 14.5px;
+  margin: 4px 2px 3px;
+  font-size: 13.5px;
   font-family: "Courier New", monospace;
 }
 #set-label { font-weight: 800; color: #ffd60a; }
 #set-dots { color: #ddd6fe; font-weight: 700; }
-.keys { margin-left: auto; color: #a78bfa; font-size: 11.5px; }
+.keys { margin-left: auto; color: #a78bfa; font-size: 10.5px; }
 
 .panels {
   position: relative;
   display: flex;
-  gap: 10px;
+  gap: 6px;
 }
 
 .panel { margin: 0; flex: 1 1 0; min-width: 0; }
 .panel figcaption {
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 750;
   font-family: "Courier New", monospace;
   color: #ede9fe;
-  margin: 0 0 3px 2px;
+  margin: 0 0 2px 2px;
 }
 .panel canvas {
   width: 100%;
   height: auto;
   display: block;
-  border: 3px solid #f8fafc;
-  border-radius: 4px;
-  box-shadow: 5px 5px 0 #000000;
+  border: 2px solid #f8fafc;
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 #000000;
   cursor: pointer;
   background: #0e2a3a;
 }
@@ -163,12 +163,12 @@ button.primary { background: #b45309; border-color: #f8fafc; font-size: 15px; pa
   font-family: "Courier New", monospace;
 }
 .complete-strip[hidden] { display: none; }
-.complete-strip .stars { color: #ffd60a; font-size: 22px; letter-spacing: 3px; }
+.complete-strip .stars { color: #ffd60a; font-size: 27px; letter-spacing: 4px; }
 
 .message {
-  margin: 6px 2px 0;
-  font-size: 15px;
+  margin: 4px 2px 0;
+  font-size: 14px;
   font-weight: 650;
   color: #ffe9b0;
-  min-height: 20px;
+  min-height: 18px;
 }
