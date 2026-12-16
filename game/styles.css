@@ -159,11 +159,11 @@ button.primary { background: #b45309; border-color: #f8fafc; font-size: 15px; pa
   border-radius: 4px;
   box-shadow: 4px 4px 0 #000000;
   padding: 6px 14px;
-  font-size: 15px;
+  font-size: 16px;
   font-family: "Courier New", monospace;
 }
 .complete-strip[hidden] { display: none; }
-.complete-strip .stars { color: #ffd60a; font-size: 27px; letter-spacing: 4px; }
+.complete-strip .stars { color: #ffd60a; font-size: 30px; letter-spacing: 4px; }
 
 .message {
   margin: 4px 2px 0;

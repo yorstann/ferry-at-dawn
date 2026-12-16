@@ -346,16 +346,16 @@ function drawFloodlights(p, o) {
     const baseY = o.y + o.h;
     if (t.lit) {
       p.save();
-      p.globalAlpha = 0.32;
+      p.globalAlpha = 0.48;
       for (let i = 0; i < 6; i += 1) {
-        const wdt = 30 + i * 16;
+        const wdt = 34 + i * 18;
         R(p, t.x - wdt / 2, topY + 18 + i * ((baseY - topY) / 6), wdt, (baseY - topY) / 6 + 4, '#ffd60a');
       }
       p.restore();
     }
     R(p, t.x - 3, topY + 18, 7, baseY - topY - 18, '#94a3b8');
-    R(p, t.x - 24, topY, 48, 20, '#14081f');
-    for (let i = 0; i < 4; i += 1) R(p, t.x - 17 + i * 11, topY + 5, 8, 9, t.lit ? '#ffd60a' : '#334155');
+    R(p, t.x - 26, topY, 52, 22, '#14081f');
+    for (let i = 0; i < 4; i += 1) R(p, t.x - 19 + i * 12, topY + 5, 10, 12, t.lit ? '#ffd60a' : '#1e293b');
   }
 }
 
@@ -393,19 +393,18 @@ function ringBox(ctx, b, stroke, width, dashed, pulse = 0) {
   // Theatrical marker hugging the target: thick stroke with a controlled
   // glow; exactly one per found difference per panel, so markers always
   // equal the Found counter. Gold = found, cyan dashed = hint.
-  const pad = 6 + pulse;
+  const pad = 5 + pulse;
   ctx.save();
   if (dashed) ctx.setLineDash([11, 7]);
   ctx.beginPath();
   ctx.roundRect(b.x - pad, b.y - pad, b.w + pad * 2, b.h + pad * 2, 12);
   ctx.strokeStyle = 'rgba(20,8,31,0.65)';
-  ctx.lineWidth = width + 3;
+  ctx.lineWidth = width + 2.6;
   ctx.stroke();
   ctx.shadowColor = stroke;
-  ctx.shadowBlur = 12;
+  ctx.shadowBlur = 5;
   ctx.strokeStyle = stroke;
   ctx.lineWidth = width;
-  ctx.stroke();
   ctx.stroke();
   ctx.restore();
 }
@@ -437,12 +436,12 @@ export function drawPanel(ctx, scene, game, side, nowMs = 0) {
     const boxes = side === 'left' ? d.leftBoxes : d.rightBoxes;
     const fresh = game.feedback && game.feedback.type === 'found' && game.feedback.diff.id === d.id;
     const pulse = fresh ? Math.max(0, 4 - (nowMs - game.feedbackAt) / 110) : 0;
-    for (const b of boxes) ringBox(ctx, b, '#ffd60a', 4.4, false, pulse);
+    for (const b of boxes) ringBox(ctx, b, '#ffd60a', 3.8, false, pulse);
   }
   if (level.hint && !level.hint.found) {
     const boxes = side === 'left' ? level.hint.leftBoxes : level.hint.rightBoxes;
     const pulse = 1.2 + Math.sin(nowMs / 220) * 1.1;
-    for (const b of boxes) ringBox(ctx, b, '#22d3ee', 5.2, true, pulse);
+    for (const b of boxes) ringBox(ctx, b, '#22d3ee', 4.4, true, pulse);
   }
   if (game.feedback && game.feedback.type === 'wrong' && game.feedback.side === side) {
     const { x, y } = game.feedback;

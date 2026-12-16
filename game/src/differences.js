@@ -79,7 +79,7 @@ function setTwoDifferences(right) {
   const boatLeft = box(52, 266, 154, 68);
   const boatRight = box(404, 266, 154, 68);
   const clockBox = box(518, 62, 78, 130);
-  const smallFerryBox = box(218, 190, 196, 80);
+  const smallFerryBox = box(232, 200, 168, 62);
   const forkliftBox = box(428, 394, 112, 72);
   const catBox = box(260, 288, 72, 50);
   const catBigBox = box(240, 260, 114, 78);
@@ -114,15 +114,17 @@ function setTwoDifferences(right) {
 }
 
 function setThreeDifferences(right) {
-  const ferryLeft = box(248, 182, 386, 164);
-  const ferryRight = box(28, 182, 386, 164);
-  const beamBox = box(440, 64, 130, 84);
+  // Marker boxes hug each object's core so the seven gold rings in the
+  // complete frame stay seven separate finds, never one merged mass.
+  const ferryLeft = box(282, 212, 318, 118);
+  const ferryRight = box(62, 212, 318, 118);
+  const beamBox = box(462, 72, 96, 50);
   const purpleBox = box(420, 398, 160, 62);
-  const craneBox = box(238, 60, 130, 168);
+  const craneBox = box(256, 72, 98, 116);
   const catLeft = box(62, 268, 94, 64);
   const catRight = box(300, 404, 94, 64);
   const signBox = box(36, 92, 196, 54);
-  const floodBox = box(398, 124, 110, 110);
+  const floodBox = box(416, 132, 78, 76);
 
   const ferry = find(right, 'ferry');
   ferry.x = 28;
